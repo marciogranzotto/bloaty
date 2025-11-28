@@ -62,6 +62,11 @@ jobs:
         run: |
           cmake --build build/bloaty --config Debug --target RUN_TESTS
           cmake --build build/bloaty --config Debug --target check-bloaty
+      - name: Upload bloaty binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: bloaty-${{ matrix.artifact_key }}
+          path: ./build/bloaty/Debug/bloaty.exe
 
   macOS:
     runs-on: macos-latest
@@ -116,6 +121,11 @@ jobs:
         run: |
           cmake --build build/bloaty --config Debug --target test
           cmake --build build/bloaty --config Debug --target check-bloaty
+      - name: Upload bloaty binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: bloaty-${{ matrix.artifact_key }}
+          path: ./build/bloaty/bloaty
 
   ubuntu:
     runs-on: ubuntu-latest
@@ -172,3 +182,8 @@ jobs:
         run: |
           cmake --build build/bloaty --config Debug --target test
           cmake --build build/bloaty --config Debug --target check-bloaty
+      - name: Upload bloaty binaries
+        uses: actions/upload-artifact@v4
+        with:
+          name: bloaty-${{ matrix.artifact_key }}
+          path: ./build/bloaty/bloaty
